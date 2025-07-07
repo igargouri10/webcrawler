@@ -1,0 +1,17 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/
+
+# Composer dependencies
+/vendor/
+composer.lock
+
+# Environment files
+.env
+
+# Other
+*.log 

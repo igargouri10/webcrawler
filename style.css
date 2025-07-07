@@ -1,0 +1,278 @@
+/* === CSS Variables (Custom Properties) === */
+:root {
+    --primary-color: #3498db; /* Blue */
+    --secondary-color: #2ecc71; /* Green */
+    --danger-color: #e74c3c; /* Red */
+    --info-color: #1abc9c; /* Turquoise */
+    --light-gray-color: #ecf0f1;
+    --medium-gray-color: #bdc3c7;
+    --dark-gray-color: #7f8c8d;
+    --text-color: #34495e; /* Darker blue-gray for text */
+    --bg-color: #f8f9fa; /* Very light gray page background */
+    --content-bg-color: #ffffff;
+    --border-radius: 6px;
+    --input-border-color: #dce4ec;
+    --font-family: 'Roboto', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --box-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --box-shadow-medium: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* === General Body and Container Styling === */
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 25px;
+    line-height: 1.7;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background-color: var(--content-bg-color);
+    padding: 25px 35px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+header h1 {
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+}
+
+/* === Main Layout === */
+.main-content {
+    display: grid; /* Using Grid for more control */
+    grid-template-columns: 1fr 2fr; /* Control panel takes 1/3, output 2/3 */
+    gap: 35px;
+}
+
+/* === Headings === */
+h2 {
+    color: var(--primary-color);
+    font-weight: 400;
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 12px;
+}
+
+/* === Form Styling === */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #5a6f82; /* Slightly desaturated blue */
+    font-size: 0.9rem;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group input[type="number"],
+.form-group input[type="password"] {
+    width: calc(100% - 24px); /* Account for padding */
+    padding: 11px 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: #fdfdfd;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="url"]:focus,
+.form-group input[type="number"],
+.form-group input[type="password"] {
+    width: calc(100% - 24px); /* Account for padding */
+    padding: 11px 12px;
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background-color: #fdfdfd;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="url"]:focus,
+.form-group input[type="number"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Softer focus ring */
+}
+
+/* === Button Styling === */
+.form-actions,
+.source-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    box-shadow: var(--box-shadow-soft);
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Slight lift on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+.btn:active {
+    transform: translateY(0px); /* Back to original position on click */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+/* Specific button colors */
+.btn-primary { background-color: var(--primary-color); color: white; }
+.btn-secondary { background-color: var(--secondary-color); color: white; }
+.btn-danger { background-color: var(--danger-color); color: white; }
+.btn-info { background-color: var(--info-color); color: white; }
+
+.btn-light {
+    background-color: var(--light-gray-color);
+    color: var(--text-color);
+    border: 1px solid var(--medium-gray-color);
+    box-shadow: none; /* Lighter buttons usually don't have strong shadows */
+}
+.btn-light:hover {
+    background-color: #dbe0e2;
+    box-shadow: none;
+    transform: translateY(-1px);
+}
+
+.btn-source {
+    background: linear-gradient(145deg, #6ba7d1, #4682B4); /* Subtle gradient */
+    color: white;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+}
+.btn-source:hover {
+    background: linear-gradient(145deg, #79b8e0, #5091c3);
+}
+
+
+/* === Separator === */
+.separator {
+    margin: 35px 0;
+    border: 0;
+    border-top: 1px solid #e9ecef;
+}
+
+/* === Output Frame === */
+.output-frame iframe {
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius);
+    min-height: 500px; /* Increased height slightly */
+    box-shadow: var(--box-shadow-soft);
+    width: 100%; /* Ensure it takes full width of its grid cell */
+}
+
+/* === Footer === */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e9ecef;
+    font-size: 0.9em;
+    color: var(--dark-gray-color);
+}
+
+/* === Accessibility: Focus Visible (for keyboard navigation) === */
+/* This provides a clearer focus outline than the browser default for elements that need it */
+*:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.25);
+}
+/* For buttons, we might want a slightly different focus-visible if the default is too much with existing shadows */
+.btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+}
+
+
+/* === Responsiveness === */
+@media (max-width: 992px) { /* Adjust breakpoint for tablets */
+    .main-content {
+        grid-template-columns: 1fr; /* Stack on tablets and smaller */
+    }
+    .control-panel {
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 576px) { /* Adjustments for smaller mobile screens */
+    body {
+        padding: 15px;
+    }
+    .container {
+        padding: 20px;
+    }
+    header h1 {
+        font-size: 1.7rem;
+    }
+    h2 {
+        font-size: 1.4rem;
+    }
+    .btn {
+        width: 100%; /* Make buttons full width for easier tapping */
+        margin-bottom: 5px; /* Add a bit of space if they stack */
+    }
+    .form-actions .btn:last-child,
+    .source-buttons .btn:last-child {
+        margin-bottom: 0;
+    }
+    .form-group input[type="text"],
+    .form-group input[type="url"],
+    .form-group input[type="number"],
+    .form-group input[type="password"] {
+        font-size: 0.95rem; /* Slightly smaller font in inputs on mobile */
+    }
+}
+
+/* Optional: Glassmorphism/Frosted Glass effect example for a section */
+/* Apply class "glass-section" to a div, e.g., around the source code form */
+
+.glass-section {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    margin-top: 20px;
+}
+.glass-section h2 {
+    color: #fff; /* Text color might need adjustment for readability on glass */
+    text-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+.glass-section label {
+    color: #eee; /* Text color might need adjustment */
+}
